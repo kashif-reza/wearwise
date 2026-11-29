@@ -1,11 +1,49 @@
 # WearWise
 ### Offline Smart Wardrobe & Travel Assistant
 
-WearWise is a C++17 terminal application that helps users choose outfits, manage clothes, prepare for trips, and keep a practical purchase wishlist. It works offline and stores personal records in TXT files (no database).
+WearWise is a C++17 terminal application for outfit suggestions, wardrobe management, travel packing, clothing care, and personal style planning. It works offline and stores user data in plain TXT files. It does not require a database, web server, GUI, or external API.
 
-## 1. Terminal home screen
+## Quick start on Windows (VS Code)
 
-The main menu is intentionally ordered by everyday importance:
+**You only need a C++17 compiler (g++). You do not need CMake, NMake, or mingw32-make.**
+
+1. Install a MinGW-w64 C++ compiler if g++ is not already installed.
+2. Open the extracted project folder in VS Code (the folder containing build.bat).
+3. Open Terminal → New Terminal.
+4. Check the compiler:
+
+   ```powershell
+   g++ --version
+   ```
+
+5. Build and run the project with one command:
+
+   ```powershell
+   .\run.bat
+   ```
+
+   Or build and run separately:
+
+   ```powershell
+   .\build.bat
+   .\wearwise.exe
+   ```
+
+The scripts automatically compile every required source file. Run them from any current directory; they switch to the project folder themselves. Keep the terminal open while using WearWise.
+
+### If PowerShell blocks the batch file
+
+Run it through Command Prompt:
+
+```powershell
+cmd /c run.bat
+```
+
+### If g++ is not recognized
+
+The compiler is missing or its bin folder is not in Windows PATH. Install MinGW-w64, add its bin directory to PATH, close and reopen VS Code, then check g++ --version again. This is a compiler setup issue, not a WearWise source-code error.
+
+## Terminal home screen
 
 ```text
 ======================================================================
@@ -31,149 +69,57 @@ The main menu is intentionally ordered by everyday importance:
 Enter option (0-11):
 ```
 
-## 2. Feature guide (same order as the terminal)
+## Feature guide
 
-### [1] What Should I Wear Today?
-- **[1] Random Style Inspiration** — get outfit ideas based on occasion, weather, mood, and style.
-- **[2] My Wardrobe Recommendation** — get combinations from clothes marked owned and clean/ready.
-- **[3] Style & Outfit Planner** — schedule or remove an outfit for a future date.
+1. **What Should I Wear Today?** — random style inspiration, wardrobe-based outfit recommendations, and outfit planning.
+2. **My Wardrobe & Outfit History** — view/add clothing, update laundry status, and record worn outfits.
+3. **Smart Travel Packing Planner** — create a trip, generate a starter packing checklist, and mark items packed.
+4. **My Favorites & Purchase Wishlist** — save wardrobe favorites, plan purchases, review estimated cost, and add purchased items to the wardrobe.
+5. **Clothing Care Assistant** — fabric care, stain-removal, and everyday maintenance guidance.
+6. **Explore Color Harmonies** — browse colour-combination references.
+7. **My Profile & Preferences** — view personal style and measurement preferences.
+8. **AI Virtual Try-On Prompt Generator** — generate a detailed prompt for an external image-generation tool. WearWise creates prompt text; it does not generate images itself.
+9. **My Wardrobe Insights** — review owned, ready-to-wear, and laundry items, plus category and colour summaries.
+10. **Personal Clothing Size Advisor** — estimate clothing and shoe sizes from measurements. Results are general estimates, not brand-specific guarantees.
+11. **Outfit Rating & Style Feedback** — rate fit, comfort, occasion, weather, colours, and shoes to receive a score from 1 to 10.
 
-### [2] My Wardrobe & Outfit History
-- View the wardrobe.
-- Add a clothing item.
-- Toggle an item's clean/laundry status.
-- Open Outfit Usage History and log what was worn.
-
-### [3] Smart Travel Packing Planner
-- Create a trip with destination, date, duration, trip type, expected weather, and planned activities.
-- Generate a starter checklist using owned clothes plus useful essentials.
-- View a trip checklist and mark items packed.
-
-### [4] My Favorites & Purchase Wishlist
-- Save or remove favorite items already in the wardrobe.
-- Add planned purchases with category, preferred colour, expected price, and priority.
-- Review pending wishlist cost.
-- Mark an item purchased; it is added to the wardrobe.
-
-### [5] Clothing Care Assistant
-- Fabric care guide.
-- Stain removal guide.
-- Everyday clothing maintenance tips.
-
-### [6] Explore Color Harmonies
-- Browse the colour compatibility reference table.
-
-### [7] My Profile & Preferences
-- View the profile and personal style/measurement preferences.
-
-### [8] AI Virtual Try-On Prompt Generator
-- Build a detailed external image-generation / virtual try-on prompt from garment descriptions, profile measurements, fit preferences, accessories, setting, and camera direction.
-- WearWise generates prompt text; an external image tool performs the image generation or try-on.
-
-### [9] My Wardrobe Insights
-- Summarize owned, ready-to-wear, and laundry items.
-- Show category and colour breakdowns.
-- Provide suggestions based on missing wardrobe categories and laundry status.
-
-### [10] Personal Clothing Size Advisor
-- Uses saved chest/bust, waist, hip and shoulder measurements to estimate shirt/top and trouser sizes.
-- Asks for foot length to estimate an approximate EU shoe size; optionally accepts a trouser inseam.
-- Checks suggested shirt and trouser sizes against matching garments in the catalogue.
-- Results are generic starting estimates, not guaranteed brand-specific sizes; always compare the seller's measurement chart.
-
-### [11] Outfit Rating & Style Feedback
-- Enter your shirt/top, bottom, and shoe choices.
-- Select the occasion and weather, then rate fit, comfort, occasion suitability, weather suitability, colour coordination, and shoe matching.
-- Receive a weighted score from 1 to 10 with practical suggestions for lower-rated areas.
-
-## 3. Project layout
+## Project layout
 
 ```text
 WearWise/
-├── CMakeLists.txt
+├── build.bat                # Windows build script (g++)
+├── run.bat                  # Build and launch with one command
+├── CMakeLists.txt           # Optional CMake configuration
 ├── README.md
 ├── include/                 # Header files and data structures
-│   ├── ClothingItem.h
-│   ├── StringUtils.h
-│   ├── UserProfile.h
-│   └── WearWiseSystem.h
 ├── src/                     # C++ implementation files
-│   ├── main.cpp
-│   ├── WearWiseSystem.cpp
-│   ├── ProfileManager.cpp
-│   ├── WardrobeManager.cpp
-│   ├── OutfitRecommendation.cpp
-│   ├── OutfitPlanner.cpp
-│   ├── HistoryManager.cpp
-│   ├── ColorHarmony.cpp
-│   ├── ClothingCareAssistant.cpp
-│   ├── TravelPacking.cpp
-│   ├── FavoritesWishlist.cpp
-│   ├── AIPromptGenerator.cpp
-│   ├── WardrobeInsights.cpp
-│   ├── SizeAdvisor.cpp
-│   ├── OutfitRating.cpp
-│   └── StringUtils.cpp
-├── resources/               # Read-only sample and reference text
-│   ├── clothing_seed.txt
-│   ├── fabric_care.txt
-│   ├── stain_guide.txt
-│   └── maintenance_tips.txt
-└── [runtime TXT files]      # Created in the project root when needed
+└── resources/               # Read-only sample and reference text files
 ```
 
-## 4. Build and run
+The source code is split into modules so each feature has a clear responsibility. All modules are compiled together by build.bat.
 
-Run commands from the WearWise project root so the TXT files stay in the expected location.
+## TXT data files
 
-### CMake (recommended)
+Runtime data is stored locally in the project root:
 
-```bash
-cmake -S . -B build
-cmake --build build
-```
+- users.txt — user profile.
+- clothing.txt — wardrobe and clothing catalogue.
+- colors.txt — colour compatibility rules.
+- history.txt — outfit usage history.
+- planner.txt — scheduled outfits.
+- travel_packing.txt — travel plans and packed-item status.
+- favorites.txt — favourite wardrobe item IDs.
+- wishlist.txt — planned purchases and status.
 
-Windows PowerShell:
+Reference data is stored in resources/. Back up your TXT files before replacing or updating the project. The pipe character (|) is used as a field separator; do not enter it inside a value.
 
-```powershell
-.\build\wearwise.exe
-```
+## Optional CMake build
 
-Linux/macOS:
+The Windows batch scripts are the recommended and simplest way to build this project. CMake is optional and requires a separately installed, correctly configured build toolchain and generator.
 
-```bash
-./build/wearwise
-```
+## Notes
 
-### Direct compile with g++
-
-Windows PowerShell:
-
-```powershell
-g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o wearwise.exe
-.\wearwise.exe
-```
-
-## 5. Local TXT storage
-
-Personal/runtime files stay in the project root so existing local data remains compatible:
-
-- `users.txt` — user profile.
-- `clothing.txt` — owned wardrobe and catalogue.
-- `colors.txt` — colour compatibility rules (created on first run).
-- `history.txt` — worn outfit history.
-- `planner.txt` — scheduled outfits.
-- `travel_packing.txt` — travel plans and packed-item status (created when used).
-- `favorites.txt` — IDs of favorite wardrobe items (created when used).
-- `wishlist.txt` — planned purchases and status (created when used).
-
-Read-only sample/reference data lives in `resources/`. WearWise appends new seed catalogue entries only when their IDs are not already in the wardrobe file; existing ownership and laundry states are preserved.
-
-Back up your TXT files before changing branches or manually editing records. The pipe character (`|`) is the field separator and should not be entered inside a value.
-
-## 7. Notes
-
-- Outfit suggestions are rule-based, not live AI recommendations.
-- Travel packing quantities are starter estimates; users should adjust them for their trip.
-- Follow each garment's care label first. Test stain treatments on a hidden area before use.
 - WearWise is a local, single-user terminal application.
+- Outfit suggestions are rule-based, not live AI recommendations.
+- Travel packing quantities are starter estimates and should be adjusted for each trip.
+- Follow each garment's care label first; test stain treatments on a hidden area.
