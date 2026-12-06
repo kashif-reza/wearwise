@@ -44,3 +44,17 @@ E407|Underwear (Pack of 3)|Accessory|Unisex|White|One Size|All-Season|Casual,Tra
 E408|Cap|Accessory|Unisex|Navy|One Size|Summer,All-Season|Casual,Travel|Casual|12.00|0|1
 E409|Gloves|Accessory|Unisex|Black|One Size|Winter,Cold weather|Casual,Travel|Casual|14.00|0|1
 E410|Sleepwear Set|Upper|Unisex|Blue|S,M,L,XL|All-Season|Casual|Casual|28.00|0|1
+E113|Men's Wristwatch|Accessory|Men|Black|One Size|All-Season|Office,Formal,University|Classic|60.00|0|1
+E114|Women's Wristwatch|Accessory|Women|Black|One Size|All-Season|Office,Formal,University|Classic|55.00|0|1
+E115|Kids Wristwatch|Accessory|Kids|Blue|One Size|All-Season|Casual,University|Casual|25.00|0|1
+E116|Girls Ballet Flats|Footwear|Women|Pink|S,M,L,XL|All-Season|Casual,Wedding,Formal|Formal|48.00|0|1
+E117|Women's Sandals|Footwear|Women|Brown|S,M,L,XL|Summer,Hot weather|Casual,Travel|Casual|38.00|0|1
+E118|Baby Soft Shoes|Footwear|Kids|White|XS,S|All-Season|Casual,Travel|Casual|18.00|0|1
+E119|Girls Sandals|Footwear|Kids|Pink|XS,S|Summer,Hot weather|Casual,Travel|Casual|22.00|0|1
+E120|Baby Onesie|Upper|Kids|White|XS,S|All-Season|Casual,Travel|Casual|15.00|0|1
+E121|Baby Cap|Accessory|Kids|Blue|One Size|All-Season|Casual,Travel|Casual|10.00|0|1
+E122|Baby Bib|Accessory|Kids|White|One Size|All-Season|Casual|Casual|8.00|0|1
+E123|Girls Party Dress|Upper|Women|Pink|S,M,L,XL|All-Season|Wedding,Casual|Traditional|55.00|0|1
+E124|Girls Hair Band|Accessory|Women|Pink|One Size|All-Season|Casual,Wedding|Casual|12.00|0|1
+E125|Men's Loafers|Footwear|Men|Brown|S,M,L,XL|All-Season|Office,University,Casual,Smart Casual|Smart Casual|80.00|0|1
+E126|Sunglasses|Accessory|Unisex|Black|One Size|Summer,All-Season|Casual,Travel|Casual|30.00|0|1
