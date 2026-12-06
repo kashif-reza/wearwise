@@ -9,6 +9,7 @@ class WearWiseSystem {
 private:
     UserProfile user{};
     vector<ClothingItem> clothingCatalogue;
+    vector<ClothingItem> essentialWardrobe;
     vector<ColorRule> colorRules;
     vector<PlannerRecord> historyRecords;
     vector<PlannerRecord> plannedOutfits;
@@ -22,6 +23,8 @@ public:
     void bootstrapFiles();
     void loadColorRules();
     void loadClothingCatalogue();
+    void loadEssentialWardrobe();
+    vector<ClothingItem> missingEssentials();
     void saveClothingCatalogue();
     void loadHistory();
     void saveHistory();
