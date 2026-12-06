@@ -335,6 +335,15 @@ using namespace std;
                 cout << "  - Top:      " << buyCombos[0].upper.name << " (" << buyCombos[0].upper.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
                 cout << "  - Bottom:   " << buyCombos[0].lower.name << " (" << buyCombos[0].lower.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
                 cout << "  - Footwear: " << buyCombos[0].foot.name << " (" << buyCombos[0].foot.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+                {
+                    auto missing = missingEssentials();
+                    for (const auto& item : missing) {
+                        if (item.category == "Accessory") {
+                            cout << "  Complete the look: " << item.name << " (Accessory) [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+                            break;
+                        }
+                    }
+                }
             }
             cout << "\n---------------- MISSING ESSENTIALS - YOU CAN BUY THESE ----------------\n";
             {
@@ -377,6 +386,15 @@ using namespace std;
             cout << "  - Top:      " << validCombos[i].upper.name << " (" << validCombos[i].upper.color << ")\n";
             cout << "  - Bottom:   " << validCombos[i].lower.name << " (" << validCombos[i].lower.color << ")\n";
             cout << "  - Footwear: " << validCombos[i].foot.name << " (" << validCombos[i].foot.color << ")\n";
+            {
+                auto missing = missingEssentials();
+                for (const auto& item : missing) {
+                    if (item.category == "Accessory") {
+                        cout << "  Complete the look: " << item.name << " (Accessory) [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+                        break;
+                    }
+                }
+            }
             cout << "  Why this works from your closet:\n";
             for (const auto& r : validCombos[i].breakdown) {
                 cout << "    * " << r << "\n";
