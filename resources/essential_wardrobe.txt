@@ -1,0 +1,46 @@
+# id|name|category|group|color|sizes|season|occasion|style|price|owned|available
+# Essential wardrobe - every type a Man, Woman or Child needs.
+# These are suggestions. If you do not own an item, WearWise will show
+# it as [NOT IN WARDROBE - YOU CAN BUY IT]. Prices are starting estimates in $.
+E101|Formal Suit|Outerwear|Men|Navy|S,M,L,XL|All-Season|Formal,Office,Interview,Wedding|Formal|150.00|0|1
+E102|Necktie|Accessory|Men|Burgundy|One Size|All-Season|Formal,Office,Interview|Formal|20.00|0|1
+E103|Leather Belt|Accessory|Men|Brown|S,M,L,XL|All-Season|Office,Formal,Casual|Classic|25.00|0|1
+E104|Raincoat|Outerwear|Men|Navy|S,M,L,XL|Rainy season|Travel,University,Office|Smart Casual|60.00|0|1
+E105|Winter Jacket|Outerwear|Men|Black|S,M,L,XL|Winter,Cold weather|Casual,University,Travel|Casual|90.00|0|1
+E106|Panjabi|Upper|Men|White|S,M,L,XL|All-Season|Wedding,Traditional,Formal|Traditional|45.00|0|1
+E107|Formal Dress Shoes|Footwear|Men|Black|S,M,L,XL|All-Season|Formal,Office,Interview,Wedding|Formal|95.00|0|1
+E108|Sports Shoes|Footwear|Men|White|S,M,L,XL|All-Season|Sports,Casual,Travel|Sportswear|70.00|0|1
+E109|Casual Shorts|Lower|Men|Blue|S,M,L,XL|Summer,Hot weather|Casual,Travel|Casual|25.00|0|1
+E110|Warm Sweater|Upper|Men|Grey|S,M,L,XL|Winter,Cold weather|Casual,University|Minimalist|55.00|0|1
+E111|Umbrella|Accessory|Men|Black|One Size|Rainy season|Travel,University,Office|Casual|15.00|0|1
+E112|Formal White Shirt|Upper|Men|White|S,M,L,XL|All-Season|Formal,Office,Interview,Wedding|Formal|40.00|0|1
+E201|Saree|Upper|Women|Burgundy|S,M,L,XL|All-Season|Wedding,Traditional,Formal|Traditional|80.00|0|1
+E202|Salwar Kameez|Upper|Women|Blue|S,M,L,XL|All-Season|Casual,University,Traditional|Traditional|50.00|0|1
+E203|Kurti|Upper|Women|Pink|S,M,L,XL|All-Season|Casual,University,Traditional|Traditional|35.00|0|1
+E204|Evening Dress|Upper|Women|Black|S,M,L,XL|All-Season|Wedding,Formal|Formal|85.00|0|1
+E205|Skirt|Lower|Women|Navy|S,M,L,XL|All-Season|Casual,University,Office|Smart Casual|40.00|0|1
+E206|Heels|Footwear|Women|Black|S,M,L,XL|All-Season|Formal,Office,Wedding|Formal|70.00|0|1
+E207|Flats|Footwear|Women|Beige|S,M,L,XL|All-Season|Casual,University,Travel|Casual|45.00|0|1
+E208|Handbag|Accessory|Women|Black|One Size|All-Season|University,Office,Casual,Travel|Casual|55.00|0|1
+E209|Scarf|Accessory|Women|Pink|One Size|Winter,Cold weather|Casual,Travel|Casual|18.00|0|1
+E210|Winter Coat|Outerwear|Women|Camel|S,M,L,XL|Winter,Cold weather|Office,Smart Casual,Formal|Formal|130.00|0|1
+E211|Sports Shoes|Footwear|Women|White|S,M,L,XL|All-Season|Sports,Casual,Travel|Sportswear|65.00|0|1
+E212|Formal Blouse|Upper|Women|White|S,M,L,XL|All-Season|Formal,Office,Interview|Formal|42.00|0|1
+E301|School Uniform Shirt|Upper|Kids|White|XS,S|All-Season|University|Casual|18.00|0|1
+E302|School Trousers|Lower|Kids|Navy|XS,S|All-Season|University|Casual|22.00|0|1
+E303|School Shoes|Footwear|Kids|Black|XS,S|All-Season|University|Formal|30.00|0|1
+E304|Warm Sweater|Upper|Kids|Grey|XS,S|Winter,Cold weather|Casual,University|Casual|28.00|0|1
+E305|Raincoat|Outerwear|Kids|Blue|XS,S|Rainy season|Travel,University|Casual|25.00|0|1
+E306|Sports Kit|Upper|Kids|Black|XS,S|All-Season|Sports,Casual|Sportswear|30.00|0|1
+E307|Party Frock|Upper|Kids|Pink|XS,S|All-Season|Wedding,Casual|Traditional|35.00|0|1
+E308|Sandals|Footwear|Kids|Brown|XS,S|Summer,Hot weather|Casual,Travel|Casual|20.00|0|1
+E401|Plain T-Shirt|Upper|Unisex|White|S,M,L,XL|Summer,All-Season|Casual,University,Travel|Casual|20.00|0|1
+E402|Jeans|Lower|Unisex|Blue|S,M,L,XL|All-Season|Casual,University,Travel|Casual|50.00|0|1
+E403|Hoodie|Upper|Unisex|Grey|S,M,L,XL|Winter,Cold weather|Casual,University,Travel|Casual|45.00|0|1
+E404|Light Jacket|Outerwear|Unisex|Black|S,M,L,XL|All-Season|Casual,University,Travel|Casual|75.00|0|1
+E405|Sneakers|Footwear|Unisex|White|S,M,L,XL|All-Season|Casual,University,Travel|Casual|60.00|0|1
+E406|Socks (Pack of 3)|Accessory|Unisex|White|One Size|All-Season|Casual,Travel|Casual|10.00|0|1
+E407|Underwear (Pack of 3)|Accessory|Unisex|White|One Size|All-Season|Casual,Travel|Casual|15.00|0|1
+E408|Cap|Accessory|Unisex|Navy|One Size|Summer,All-Season|Casual,Travel|Casual|12.00|0|1
+E409|Gloves|Accessory|Unisex|Black|One Size|Winter,Cold weather|Casual,Travel|Casual|14.00|0|1
+E410|Sleepwear Set|Upper|Unisex|Blue|S,M,L,XL|All-Season|Casual|Casual|28.00|0|1
