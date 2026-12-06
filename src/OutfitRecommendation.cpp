@@ -307,6 +307,50 @@ using namespace std;
             cout << " - Clean Footwear: " << feet.size() << "\n";
             cout << "\nTip: Open My Wardrobe & Outfit History to mark laundry items as clean,\n";
             cout << "or use Random Style Inspiration to get outfit ideas first.\n";
+            // No owned outfit is ready, so suggest a buy-it outfit instead:
+            // score the essential Upper + Lower + Footwear combos the same way.
+            vector<ClothingItem> eUppers, eLowers, eFeet;
+            for (const auto& item : essentialWardrobe) {
+                bool matchesGroup = (toLower(item.targetGroup) == toLower(user.targetGroup) || toLower(item.targetGroup) == "unisex");
+                if (!matchesGroup) continue;
+                if (item.category == "Upper") eUppers.push_back(item);
+                if (item.category == "Lower") eLowers.push_back(item);
+                if (item.category == "Footwear") eFeet.push_back(item);
+            }
+            if (!eUppers.empty() && !eLowers.empty() && !eFeet.empty()) {
+                vector<RankedCombo> buyCombos;
+                for (const auto& u : eUppers) {
+                    for (const auto& l : eLowers) {
+                        for (const auto& f : eFeet) {
+                            vector<string> reasons;
+                            int sc = calculateCompatibilityScore(u, l, f, reasons);
+                            buyCombos.push_back({u, l, f, sc, reasons});
+                        }
+                    }
+                }
+                sort(buyCombos.begin(), buyCombos.end(), [](const RankedCombo& a, const RankedCombo& b) {
+                    return a.score > b.score;
+                });
+                cout << "\n[BUY-IT OUTFIT] (Score: " << buyCombos[0].score << " / 100) - you do not own these yet, you can buy them\n";
+                cout << "  - Top:      " << buyCombos[0].upper.name << " (" << buyCombos[0].upper.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+                cout << "  - Bottom:   " << buyCombos[0].lower.name << " (" << buyCombos[0].lower.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+                cout << "  - Footwear: " << buyCombos[0].foot.name << " (" << buyCombos[0].foot.color << ") [NOT IN WARDROBE - YOU CAN BUY IT]\n";
+            }
+            cout << "\n---------------- MISSING ESSENTIALS - YOU CAN BUY THESE ----------------\n";
+            {
+                auto missing = missingEssentials();
+                if (missing.empty()) {
+                    cout << "You own all essential items for your group.\n";
+                } else {
+                    int shown = 0;
+                    for (const auto& item : missing) {
+                        if (shown >= 5) break;
+                        cout << "[NOT IN WARDROBE - YOU CAN BUY IT] " << item.name
+                             << " (" << item.category << ", " << item.color << ")\n";
+                        ++shown;
+                    }
+                }
+            }
             cout << "\nPress Enter to return...";
             cin.ignore(1000, '\n');
             return;
@@ -336,6 +380,21 @@ using namespace std;
             cout << "  Why this works from your closet:\n";
             for (const auto& r : validCombos[i].breakdown) {
                 cout << "    * " << r << "\n";
+            }
+        }
+        cout << "\n---------------- MISSING ESSENTIALS - YOU CAN BUY THESE ----------------\n";
+        {
+            auto missing = missingEssentials();
+            if (missing.empty()) {
+                cout << "You own all essential items for your group.\n";
+            } else {
+                int shown = 0;
+                for (const auto& item : missing) {
+                    if (shown >= 5) break;
+                    cout << "[NOT IN WARDROBE - YOU CAN BUY IT] " << item.name
+                         << " (" << item.category << ", " << item.color << ")\n";
+                    ++shown;
+                }
             }
         }
         cout << "\nPress Enter to return to menu...";
