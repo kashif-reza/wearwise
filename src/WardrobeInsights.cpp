@@ -56,6 +56,21 @@ void WearWiseSystem::showWardrobeInsights() {
     if (categoryCounts["Upper"] == 0 || categoryCounts["Lower"] == 0)
         cout << "  Add both upper- and lower-body items for more complete outfit combinations.\n";
 
+    cout << "\nMISSING ESSENTIALS - YOU CAN BUY THESE\n";
+    {
+        auto missing = missingEssentials();
+        if (missing.empty()) {
+            cout << "  You own all essential items for your group.\n";
+        } else {
+            int shown = 0;
+            for (const auto& item : missing) {
+                if (shown >= 8) break;
+                cout << "  [NOT IN WARDROBE - YOU CAN BUY IT] " << item.name << " (" << item.category << ")\n";
+                ++shown;
+            }
+        }
+    }
+
     cout << "\nInsights use your owned clothing records; no history-name guessing is involved.\n";
     cout << "Press Enter to return...";
     cin.ignore(10000, '\n');
