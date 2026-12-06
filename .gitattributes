@@ -1,0 +1,4 @@
+# WearWise is 100% C++.
+# build.bat and run.bat are only Windows run buttons that call g++.
+# Tell GitHub not to count them as project code in the Languages bar.
+*.bat linguist-vendored
