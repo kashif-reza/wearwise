@@ -67,7 +67,22 @@ using namespace std;
                 }
             }
             cout << "----------------------------------------------------------------------\n";
-            cout << "Actions: [1] Toggle Clean/Laundry Status  [2] Add New Item\n";
+            cout << "\nMISSING ESSENTIALS - YOU CAN BUY THESE\n";
+            {
+                auto missing = missingEssentials();
+                if (missing.empty()) {
+                    cout << "You own all essential items for your group.\n";
+                } else {
+                    int shown = 0;
+                    for (const auto& item : missing) {
+                        if (shown >= 10) break;
+                        cout << "  [NOT IN WARDROBE - YOU CAN BUY IT] " << item.name
+                             << " (" << item.category << ", " << item.color << ")\n";
+                        ++shown;
+                    }
+                }
+            }
+            cout << "\nActions: [1] Toggle Clean/Laundry Status  [2] Add New Item\n";
             cout << "         [3] Outfit Usage History  [0] Go Back\nChoice: ";
             int opt;
             if (!(cin >> opt) || opt == 0) {
