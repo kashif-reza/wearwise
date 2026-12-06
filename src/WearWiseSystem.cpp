@@ -229,6 +229,54 @@ using namespace std;
         bootstrapFiles();
         loadColorRules();
         loadClothingCatalogue();
+        loadEssentialWardrobe();
         loadHistory();
         loadPlanner();
+    }
+
+    void WearWiseSystem::loadEssentialWardrobe() {
+        essentialWardrobe.clear();
+        ifstream file("resources/essential_wardrobe.txt");
+        if (!file.good()) return;
+        string line;
+        while (getline(file, line)) {
+            if (line.empty() || line[0] == '#') continue;
+            auto p = split(line, '|');
+            if (p.size() < 12) continue;
+            ClothingItem item;
+            item.id = p[0];
+            item.name = p[1];
+            item.category = p[2];
+            item.targetGroup = p[3];
+            item.color = p[4];
+            item.sizes = split(p[5], ',');
+            item.season = p[6];
+            item.occasion = p[7];
+            item.style = p[8];
+            try {
+                item.price = stod(p[9]);
+            } catch (...) {
+                continue;
+            }
+            item.isOwned = false;
+            item.isAvailable = true;
+            essentialWardrobe.push_back(item);
+        }
+    }
+
+    vector<ClothingItem> WearWiseSystem::missingEssentials() {
+        vector<ClothingItem> missing;
+        for (const auto& essential : essentialWardrobe) {
+            if (toLower(essential.targetGroup) != toLower(user.targetGroup) &&
+                toLower(essential.targetGroup) != "unisex") continue;
+            bool owned = false;
+            for (const auto& item : clothingCatalogue) {
+                if (item.isOwned && toLower(item.name) == toLower(essential.name)) {
+                    owned = true;
+                    break;
+                }
+            }
+            if (!owned) missing.push_back(essential);
+        }
+        return missing;
     }
