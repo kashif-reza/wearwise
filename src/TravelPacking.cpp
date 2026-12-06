@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <ctime>
 #include <limits>
+#include <vector>
 using namespace std;
 
 namespace {
@@ -14,6 +15,14 @@ string travelField(string value) {
     replace(value.begin(), value.end(), '|', '/');
     return trim(value);
 }
+
+// One suggested thing to pack, shown to the user and saved to the file.
+struct PackItem {
+    string name;
+    string kind;
+    int qty;
+    string why;
+};
 }
 
 void WearWiseSystem::travelPackingPlanner() {
@@ -66,6 +75,115 @@ void WearWiseSystem::travelPackingPlanner() {
                 continue;
             }
 
+            // How many of each thing, from the number of days.
+            // Example: 2 days = 2 tops, 1 bottom, 1 pair of shoes.
+            int topsQty = min(days, 5);
+            int bottomsQty = min((days + 1) / 2, 4);
+            bool needOuterwear = (containsIgnoreCase(tripType, "adventure") ||
+                                  containsIgnoreCase(tripType, "business") ||
+                                  containsIgnoreCase(weather, "cold") ||
+                                  containsIgnoreCase(weather, "rainy") ||
+                                  containsIgnoreCase(weather, "mixed"));
+            bool isRainy = containsIgnoreCase(weather, "rainy");
+            bool isHot = containsIgnoreCase(weather, "hot");
+            bool isCold = containsIgnoreCase(weather, "cold");
+            bool isBeach = containsIgnoreCase(activities, "beach") || containsIgnoreCase(activities, "swim");
+            bool isHiking = containsIgnoreCase(activities, "hiking") || containsIgnoreCase(activities, "trek");
+            bool isBusiness = containsIgnoreCase(tripType, "business") ||
+                              containsIgnoreCase(activities, "meeting");
+
+            // Pick clean / ready clothes from your own wardrobe first.
+            // isAvailable means Clean/Ready; In Laundry items are not packed.
+            vector<string> cleanTops, cleanBottoms, cleanShoes, cleanOuter;
+            for (const auto& item : clothingCatalogue) {
+                if (!item.isOwned || !item.isAvailable) continue;
+                if (toLower(item.targetGroup) != toLower(user.targetGroup) &&
+                    toLower(item.targetGroup) != "unisex") continue;
+                if (item.category == "Upper") cleanTops.push_back(item.name);
+                else if (item.category == "Lower") cleanBottoms.push_back(item.name);
+                else if (item.category == "Footwear") cleanShoes.push_back(item.name);
+                else if (item.category == "Outerwear") cleanOuter.push_back(item.name);
+            }
+
+            // Build the suggestion in plain groups, so the user can see
+            // at once what clothes, what shoes, and what other things
+            // to pack for this destination, weather, and number of days.
+            vector<PackItem> clothes, shoes, outerwear, weatherItems, activityItems, essentials;
+            for (int i = 0; i < topsQty; ++i) {
+                if (i < static_cast<int>(cleanTops.size()))
+                    clothes.push_back({cleanTops[static_cast<size_t>(i)], "Clothing", 1, "clean top from your wardrobe"});
+                else
+                    clothes.push_back({"Suitable top (not in wardrobe)", "Clothing", 1, "buy / borrow - you need one more top"});
+            }
+            for (int i = 0; i < bottomsQty; ++i) {
+                if (i < static_cast<int>(cleanBottoms.size()))
+                    clothes.push_back({cleanBottoms[static_cast<size_t>(i)], "Clothing", 1, "clean bottom from your wardrobe"});
+                else
+                    clothes.push_back({"Suitable bottom (not in wardrobe)", "Clothing", 1, "buy / borrow - you need one more bottom"});
+            }
+            if (!cleanShoes.empty())
+                shoes.push_back({cleanShoes[0], "Footwear", 1, "comfortable shoes from your wardrobe"});
+            else
+                shoes.push_back({"Comfortable shoes (not in wardrobe)", "Footwear", 1, "buy / borrow"});
+            if (isBeach)
+                shoes.push_back({"Sandals / beach footwear", "Footwear", 1, "for the beach"});
+            if (isHiking)
+                shoes.push_back({"Comfortable activity shoes", "Footwear", 1, "for hiking / trekking"});
+
+            if (needOuterwear) {
+                if (!cleanOuter.empty())
+                    outerwear.push_back({cleanOuter[0], "Outerwear", 1, "weather-appropriate layer from your wardrobe"});
+                else
+                    outerwear.push_back({"Weather-appropriate outer layer", "Outerwear", 1, "buy / borrow"});
+            }
+            if (isRainy) weatherItems.push_back({"Compact umbrella or raincoat", "Weather essential", 1, "rainy weather"});
+            if (isHot) weatherItems.push_back({"Sunscreen and sun protection", "Weather essential", 1, "hot weather"});
+            if (isCold) weatherItems.push_back({"Warm layer / jacket", "Weather essential", 1, "cold weather"});
+
+            if (isBeach) activityItems.push_back({"Swimwear and beachwear", "Activity item", 1, "beach / swimming"});
+            if (isHiking) activityItems.push_back({"Hiking essentials (water bottle, cap)", "Activity item", 1, "hiking / trekking"});
+            if (isBusiness) activityItems.push_back({"Formal shirt and meeting outfit", "Activity item", 1, "business / meetings"});
+
+            essentials.push_back({"Underwear", "Essentials", days, "one per day"});
+            essentials.push_back({"Socks", "Essentials", days, "one pair per day"});
+            essentials.push_back({"Toiletries", "Essentials", 1, "toothbrush, soap, etc."});
+            essentials.push_back({"Phone charger", "Essentials", 1, "keep your phone charged"});
+            essentials.push_back({"ID and travel documents", "Essentials", 1, "ticket, ID, money"});
+
+            // Show the suggestion right now, before saving it.
+            cout << "\n---------------- PACKING SUGGESTION ----------------\n";
+            cout << destination << " | " << travelDate << " | " << days
+                 << " day(s) | " << tripType << " | Weather: " << weather << "\n";
+            cout << "For " << days << " day(s), pack:\n";
+            cout << "\n  Clothes to pack (" << clothes.size() << "):\n";
+            for (const auto& p : clothes)
+                cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            cout << "\n  Shoes to pack:\n";
+            for (const auto& p : shoes)
+                cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            if (!outerwear.empty()) {
+                cout << "\n  Outerwear / weather layer:\n";
+                for (const auto& p : outerwear)
+                    cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            } else {
+                cout << "\n  Outerwear: no outer layer needed for this weather.\n";
+            }
+            if (!weatherItems.empty()) {
+                cout << "\n  Weather essentials:\n";
+                for (const auto& p : weatherItems)
+                    cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            }
+            if (!activityItems.empty()) {
+                cout << "\n  For your activities (" << activities << "):\n";
+                for (const auto& p : activityItems)
+                    cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            }
+            cout << "\n  Other things to pack:\n";
+            for (const auto& p : essentials)
+                cout << "    - " << p.name << " x" << p.qty << " (" << p.why << ")\n";
+            cout << "\nQuantities are starter estimates; adjust them for laundry access.\n";
+
+            // Save the same suggestion, so menu [2] can show and tick it.
             const string tripId = to_string(static_cast<long long>(time(nullptr)));
             ofstream out(fileName, ios::app);
             if (!out) {
@@ -74,55 +192,22 @@ void WearWiseSystem::travelPackingPlanner() {
             }
             out << "T|" << tripId << "|" << destination << "|" << travelDate << "|"
                 << days << "|" << tripType << "|" << weather << "|" << activities << "\n";
-
-            int tops = min(days, 5);
-            int bottoms = min((days + 1) / 2, 4);
-            int footwear = 1;
-            int outerwear = (containsIgnoreCase(tripType, "adventure") ||
-                             containsIgnoreCase(tripType, "business") ||
-                             containsIgnoreCase(weather, "cold") ||
-                             containsIgnoreCase(weather, "rainy") ||
-                             containsIgnoreCase(weather, "mixed")) ? 1 : 0;
-            bool hasTop = false, hasBottom = false, hasFootwear = false, hasOuterwear = false;
-            for (const auto& item : clothingCatalogue) {
-                if (!item.isOwned) continue;
-                if (toLower(item.targetGroup) != toLower(user.targetGroup) &&
-                    toLower(item.targetGroup) != "unisex") continue;
-                if (item.category == "Upper" && !hasTop) {
-                    out << "P|" << tripId << "|" << travelField(item.name) << "|Clothing|" << tops << "|0\n";
-                    hasTop = true;
-                } else if (item.category == "Lower" && !hasBottom) {
-                    out << "P|" << tripId << "|" << travelField(item.name) << "|Clothing|" << bottoms << "|0\n";
-                    hasBottom = true;
-                } else if (item.category == "Footwear" && !hasFootwear) {
-                    out << "P|" << tripId << "|" << travelField(item.name) << "|Footwear|" << footwear << "|0\n";
-                    hasFootwear = true;
-                } else if (item.category == "Outerwear" && outerwear > 0 && !hasOuterwear) {
-                    out << "P|" << tripId << "|" << travelField(item.name) << "|Outerwear|" << outerwear << "|0\n";
-                    hasOuterwear = true;
-                }
-            }
-            if (!hasTop) out << "P|" << tripId << "|Suitable tops (not in wardrobe)|Buy / borrow|" << tops << "|0\n";
-            if (!hasBottom) out << "P|" << tripId << "|Suitable bottoms (not in wardrobe)|Buy / borrow|" << bottoms << "|0\n";
-            if (!hasFootwear) out << "P|" << tripId << "|Comfortable footwear (not in wardrobe)|Buy / borrow|1|0\n";
-            if (outerwear > 0 && !hasOuterwear)
-                out << "P|" << tripId << "|Weather-appropriate outer layer|Buy / borrow|1|0\n";
-            if (containsIgnoreCase(weather, "rainy"))
-                out << "P|" << tripId << "|Compact umbrella or raincoat|Weather essential|1|0\n";
-            if (containsIgnoreCase(weather, "hot"))
-                out << "P|" << tripId << "|Sunscreen and sun protection|Weather essential|1|0\n";
-            if (containsIgnoreCase(activities, "beach") || containsIgnoreCase(activities, "swim"))
-                out << "P|" << tripId << "|Swimwear and beachwear|Activity item|1|0\n";
-            if (containsIgnoreCase(activities, "hiking") || containsIgnoreCase(activities, "trek"))
-                out << "P|" << tripId << "|Comfortable activity shoes|Activity item|1|0\n";
-            out << "P|" << tripId << "|Underwear|Essentials|" << days << "|0\n";
-            out << "P|" << tripId << "|Socks|Essentials|" << days << "|0\n";
-            out << "P|" << tripId << "|Toiletries|Essentials|1|0\n";
-            out << "P|" << tripId << "|Phone charger|Essentials|1|0\n";
-            out << "P|" << tripId << "|ID and travel documents|Essentials|1|0\n";
+            auto saveItems = [&](const vector<PackItem>& items) {
+                for (const auto& p : items)
+                    out << "P|" << tripId << "|" << travelField(p.name) << "|"
+                        << p.kind << "|" << p.qty << "|0\n";
+            };
+            saveItems(clothes);
+            saveItems(shoes);
+            saveItems(outerwear);
+            saveItems(weatherItems);
+            saveItems(activityItems);
+            saveItems(essentials);
             out.close();
             cout << "\n[SAVED] Packing plan created for " << destination << ".\n";
-            cout << "The checklist uses your owned wardrobe where possible. Quantities are starter estimates; adjust them for your activities and laundry access.\n";
+            cout << "You can view it and tick items off in [2] View and update packing checklists.\n";
+            cout << "\nPress Enter to continue...";
+            cin.get();
         } else if (choice == 2) {
             ifstream in(fileName);
             vector<string> lines;
