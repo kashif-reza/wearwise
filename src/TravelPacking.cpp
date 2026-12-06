@@ -95,6 +95,16 @@ void WearWiseSystem::travelPackingPlanner() {
             // Pick clean / ready clothes from your own wardrobe first.
             // isAvailable means Clean/Ready; In Laundry items are not packed.
             vector<string> cleanTops, cleanBottoms, cleanShoes, cleanOuter;
+            // Essential items you do not own yet, by category, for the
+            // specific buy-it names below (instead of generic fallbacks).
+            vector<ClothingItem> missing = missingEssentials();
+            vector<string> missingTops, missingBottoms, missingShoes, missingOuter;
+            for (const auto& e : missing) {
+                if (e.category == "Upper") missingTops.push_back(e.name);
+                else if (e.category == "Lower") missingBottoms.push_back(e.name);
+                else if (e.category == "Footwear") missingShoes.push_back(e.name);
+                else if (e.category == "Outerwear") missingOuter.push_back(e.name);
+            }
             for (const auto& item : clothingCatalogue) {
                 if (!item.isOwned || !item.isAvailable) continue;
                 if (toLower(item.targetGroup) != toLower(user.targetGroup) &&
@@ -112,19 +122,25 @@ void WearWiseSystem::travelPackingPlanner() {
             for (int i = 0; i < topsQty; ++i) {
                 if (i < static_cast<int>(cleanTops.size()))
                     clothes.push_back({cleanTops[static_cast<size_t>(i)], "Clothing", 1, "clean top from your wardrobe"});
-                else
-                    clothes.push_back({"Suitable top (not in wardrobe)", "Clothing", 1, "buy / borrow - you need one more top"});
+                else {
+                    size_t mi = static_cast<size_t>(i) - cleanTops.size();
+                    string name = (mi < missingTops.size()) ? missingTops[mi] : "Suitable top (not in wardrobe)";
+                    clothes.push_back({name, "Clothing", 1, "you do not own this - you can buy it"});
+                }
             }
             for (int i = 0; i < bottomsQty; ++i) {
                 if (i < static_cast<int>(cleanBottoms.size()))
                     clothes.push_back({cleanBottoms[static_cast<size_t>(i)], "Clothing", 1, "clean bottom from your wardrobe"});
-                else
-                    clothes.push_back({"Suitable bottom (not in wardrobe)", "Clothing", 1, "buy / borrow - you need one more bottom"});
+                else {
+                    size_t mi = static_cast<size_t>(i) - cleanBottoms.size();
+                    string name = (mi < missingBottoms.size()) ? missingBottoms[mi] : "Suitable bottom (not in wardrobe)";
+                    clothes.push_back({name, "Clothing", 1, "you do not own this - you can buy it"});
+                }
             }
             if (!cleanShoes.empty())
                 shoes.push_back({cleanShoes[0], "Footwear", 1, "comfortable shoes from your wardrobe"});
             else
-                shoes.push_back({"Comfortable shoes (not in wardrobe)", "Footwear", 1, "buy / borrow"});
+                shoes.push_back({missingShoes.empty() ? "Comfortable shoes (not in wardrobe)" : missingShoes[0], "Footwear", 1, "you do not own this - you can buy it"});
             if (isBeach)
                 shoes.push_back({"Sandals / beach footwear", "Footwear", 1, "for the beach"});
             if (isHiking)
@@ -134,7 +150,7 @@ void WearWiseSystem::travelPackingPlanner() {
                 if (!cleanOuter.empty())
                     outerwear.push_back({cleanOuter[0], "Outerwear", 1, "weather-appropriate layer from your wardrobe"});
                 else
-                    outerwear.push_back({"Weather-appropriate outer layer", "Outerwear", 1, "buy / borrow"});
+                    outerwear.push_back({missingOuter.empty() ? "Weather-appropriate outer layer" : missingOuter[0], "Outerwear", 1, "you do not own this - you can buy it"});
             }
             if (isRainy) weatherItems.push_back({"Compact umbrella or raincoat", "Weather essential", 1, "rainy weather"});
             if (isHot) weatherItems.push_back({"Sunscreen and sun protection", "Weather essential", 1, "hot weather"});
