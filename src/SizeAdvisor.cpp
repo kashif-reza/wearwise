@@ -220,6 +220,25 @@ void WearWiseSystem::recommendClothingSizes() {
         cout << "Showing " << shown << " of " << totalItems << " catalogue items.\n";
     }
 
+    cout << "\n---------------- MISSING ESSENTIALS - YOU CAN BUY THESE ----------------\n";
+    {
+        auto missing = missingEssentials();
+        int extraShown = 0;
+        for (const auto& item : missing) {
+            if (extraShown >= 10) break;
+            if (item.category != "Upper" && item.category != "Lower" && item.category != "Outerwear") continue;
+            string wanted = item.category == "Lower" ? lowerSize : upperSize;
+            bool available = find(item.sizes.begin(), item.sizes.end(), wanted) != item.sizes.end();
+            cout << "[BUY IT] " << item.name << " -> suggested " << wanted << " | listed sizes: ";
+            for (size_t i = 0; i < item.sizes.size(); ++i)
+                cout << (i ? ", " : "") << item.sizes[i];
+            if (!available) cout << " (closest listed size needs checking)";
+            cout << "\n";
+            ++extraShown;
+        }
+        if (extraShown == 0) cout << "You own all essential Upper / Lower / Outerwear items for your group.\n";
+    }
+
     cout << "\nNote: These are general fit estimates, not medical/body-shape advice.\n";
     cout << "For the best result, compare chest, waist, hip, shoulder and foot length\n";
     cout << "against the exact product's measurement chart.\n";
