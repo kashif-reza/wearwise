@@ -16,7 +16,7 @@ string sizeFromMeasurement(double value, const vector<double>& limits) {
     }
     return labels.back();
 }
-
+// Return a rank for a size string, where XS=0, S=1, M=2, L=3, XL=4, XXL=5.
 int sizeRank(const string& size) {
     const vector<string> ordered = {"XS", "S", "M", "L", "XL", "XXL"};
     auto it = find(ordered.begin(), ordered.end(), size);
