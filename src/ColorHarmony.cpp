@@ -37,7 +37,7 @@ using namespace std;
         }
         return false;
     }
-
+      // This function displays the color harmony matrix and the user's favorite and avoided colors.
     void WearWiseSystem::exploreColors() {
         cout << "\n======================================================================\n";
         cout << "                     COLOR HARMONY MATRIX                             \n";

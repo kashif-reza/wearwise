@@ -18,7 +18,7 @@ int askRating(const string& question) {
     }
 }
 }
-
+// This function allows the user to rate their outfit based on various criteria and provides a score and suggestions.
 void WearWiseSystem::rateOutfit() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "\n======================================================================\n";
@@ -34,7 +34,7 @@ void WearWiseSystem::rateOutfit() {
     getline(cin, bottom);
     cout << "What shoes are you wearing? ";
     getline(cin, shoes);
-
+    
     const vector<string> occasions = {"University / Classes", "Office / Work", "Interview",
         "Wedding / Celebration", "Casual outing", "Travel", "Sports / Fitness", "At home"};
     cout << "\nWhere are you planning to wear this outfit?\n";
@@ -48,7 +48,7 @@ void WearWiseSystem::rateOutfit() {
         cout << "Choose a valid option (1-" << occasions.size() << "): ";
     }
     occasion = occasions[occasionChoice - 1];
-
+    // Clear the input buffer to avoid issues with subsequent input
     const vector<string> weathers = {"Hot / Summer", "Rainy / Humid", "Cold / Winter", "Mild"};
     cout << "\nWhat is the weather like?\n";
     for (size_t i = 0; i < weathers.size(); ++i)

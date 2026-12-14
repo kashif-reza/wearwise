@@ -56,7 +56,7 @@ using namespace std;
         }
         cin.ignore(10000, '\n');
         if (choice == 0) return;
-
+// Clear the input buffer to avoid issues with subsequent input
         if (choice == 1) {
             PlannerRecord record;
             cout << "Date (YYYY-MM-DD): ";

@@ -93,6 +93,7 @@ void WearWiseSystem::clothingCareAssistant() {
                 cout << "Invalid stain selection.\n";
                 continue;
             }
+            // Clear the input buffer to avoid issues with subsequent input
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             if (index == 0) continue;
             const auto& r = rows[index - 1];

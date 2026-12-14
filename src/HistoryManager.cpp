@@ -9,7 +9,7 @@
 #include <chrono>
 #include <cctype>
 using namespace std;
-
+// This function loads the outfit usage history from a file into the historyRecords vector.
     void WearWiseSystem::loadHistory() {
         historyRecords.clear();
         ifstream file(HISTORY_FILE);
